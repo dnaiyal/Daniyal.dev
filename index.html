@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniyal Ahmed | Full-Stack Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* CSS Reset & Base Styles */
+        :root {
+            --primary-color: #00BFFF; /* Neon Blue */
+            --secondary-color: #39FF14; /* Neon Green */
+            --bg-color: #0D0D0D;
+            --bg-color-light: #1A1A1A;
+            --surface-color: #1F1F1F;
+            --grid-color: rgba(0, 191, 255, 0.07);
+            --text-color: #E0E0E0;
+            --text-color-dark: #AAAAAA;
+            --glow-color-primary: rgba(0, 191, 255, 0.5);
+            --glow-color-secondary: rgba(57, 255, 20, 0.5);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        #animated-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px), 
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveGrid 20s linear infinite;
+        }
+        @keyframes moveGrid { from { background-position: 0 0; } to { background-position: 40px 40px; } }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+        h1, h2, h3 { line-height: 1.2; font-weight: 700; }
+        h2 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 2rem; color: var(--primary-color); text-shadow: 0 0 8px var(--glow-color-primary); }
+        .section { padding: 6rem 0; border-bottom: 1px solid var(--surface-color); position: relative; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        .reveal.is-visible > * { transition-delay: var(--stagger-delay, 0s); }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+        .header { position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; padding: 1.2rem 0; background-color: rgba(13, 13, 13, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--surface-color); }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .nav__logo { font-size: 1.6rem; font-weight: 700; color: var(--text-color); text-decoration: none; }
+        .nav__logo span { color: var(--primary-color); }
+        .nav__list { list-style: none; display: flex; gap: 2.5rem; }
+        .nav__link { color: var(--text-color); text-decoration: none; font-weight: 500; transition: color 0.3s, text-shadow 0.3s; }
+        .nav__link:hover, .nav__link.active { color: var(--primary-color); text-shadow: 0 0 8px var(--glow-color-primary); }
+        .nav__hamburger { display: none; cursor: pointer; }
+        .hero { min-height: 100vh; display: flex; align-items: center; text-align: center; padding-top: 6rem; }
+        .hero__content { max-width: 850px; margin: 0 auto; }
+        .hero__avatar { width: 180px; height: 180px; margin: 0 auto 1.5rem; border-radius: 50%; border: 3px solid var(--primary-color); box-shadow: 0 0 25px var(--glow-color-primary), inset 0 0 15px var(--glow-color-primary); animation: float 6s ease-in-out infinite, pulseBorder 3s infinite; }
+        .hero__avatar-placeholder img{ width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1/1; border-radius: 50%; background: radial-gradient(circle, var(--surface-color) 0%, var(--bg-color) 70%); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--primary-color); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulseBorder { 0%, 100% { box-shadow: 0 0 25px var(--glow-color-primary), inset 0 0 15px var(--glow-color-primary); } 50% { box-shadow: 0 0 40px var(--glow-color-primary), inset 0 0 20px var(--glow-color-primary); } }
+        .hero__title { font-size: clamp(3.2rem, 8vw, 5rem); margin-bottom: 0.5rem; }
+        .hero__title span { color: var(--primary-color); }
+        .hero__tagline { font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--text-color-dark); margin-bottom: 2.5rem; font-weight: 300; }
+        .hero__tagline .highlight { color: var(--secondary-color); font-weight: 500; text-shadow: 0 0 10px var(--glow-color-secondary); }
+.btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 700;
+            background-color: transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden; z-index: 1;
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 0; height: 100%;
+            background-color: var(--secondary-color);
+            transition: width 0.4s ease; z-index: -1;
+        }
+        .btn:hover { color: var(--bg-color); box-shadow: 0 0 25px var(--glow-color-secondary); transform: scale(1.05); }
+        .btn:hover::before { width: 100%; }
+        #about p { max-width: 750px; margin: 0 auto 1.5rem; text-align: center; font-size: 1.15rem; }
+        .spotlight-card { background-color: var(--surface-color); padding: 2.5rem 1.5rem; border-radius: 12px; border: 1px solid transparent; transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden; }
+        .spotlight-card::before { content: ''; position: absolute; left: var(--mouse-x, 50%); top: var(--mouse-y, 50%); width: 300px; height: 300px; background: radial-gradient(circle, var(--glow-color-primary) 0%, transparent 70%); transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+        .spotlight-card:hover { transform: translateY(-10px); border-color: var(--primary-color); box-shadow: 0 10px 25px rgba(0,0,0,0.4), 0 0 20px var(--glow-color-primary); }
+        .spotlight-card:hover::before { opacity: 1; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2rem; text-align: center; }
+        .skill-card__icon { font-size: 3.5rem; margin-bottom: 1rem; color: var(--primary-color); }
+        .skill-card h3 { font-size: 1.2rem; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .project-card { background-color: var(--surface-color); border-radius: 12px; overflow: hidden; border: 1px solid var(--surface-color); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; position: relative; }
+        .project-card:hover { transform: translateY(-12px); border-color: var(--secondary-color); box-shadow: 0 18px 35px rgba(0,0,0,0.5), 0 0 25px var(--glow-color-secondary); }
+        .project-card__thumbnail { width: 100%; aspect-ratio: 16 / 9; background-color: var(--bg-color); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .project-card__thumbnail::before { content: ''; position: absolute; left: var(--mouse-x, 50%); top: var(--mouse-y, 50%); width: 250px; height: 250px; background: radial-gradient(circle, var(--glow-color-secondary) 0%, transparent 70%); transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+        .project-card:hover .project-card__thumbnail::before { opacity: 1; }
+        .animated-svg { width: 80%; height: 80%; stroke: var(--primary-color); opacity: 0.6; transition: opacity 0.3s ease, transform 0.3s ease; }
+        .animated-svg .pulse { animation: pulseStroke 2s infinite alternate; }
+        .animated-svg .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 4s ease-out infinite; }
+        @keyframes pulseStroke { from { stroke: var(--primary-color); } to { stroke: var(--secondary-color); } }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+        .project-card:hover .animated-svg { opacity: 1; transform: scale(1.05); }
+        .project-card__content { padding: 1.5rem; }
+        .project-card__title { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--secondary-color); }
+        .project-card__description { margin-bottom: 1rem; color: var(--text-color-dark); }
+        .project-card__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .project-card__tag { background-color: rgba(0, 191, 255, 0.1); color: var(--primary-color); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.8rem; font-weight: 500; }
+        .project-card__links a { color: var(--text-color); text-decoration: none; margin-right: 1.5rem; font-weight: 600; }
+        .project-card__links a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .testimonial-card { background: linear-gradient(145deg, var(--surface-color), var(--bg-color-light)); padding: 2.5rem; border-radius: 12px; border-left: 5px solid var(--primary-color); box-shadow: 0 8px 20px rgba(0,0,0,0.3); max-width: 800px; margin: 0 auto; }
+        .testimonial-card__text { font-style: italic; margin-bottom: 1rem; font-size: 1.1rem; }
+        .testimonial-card__author { font-weight: 700; color: var(--primary-color); }
+        .contact-form { max-width: 700px; margin: 0 auto; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-control { width: 100%; padding: 1rem; background-color: var(--surface-color); border: 1px solid #444; border-radius: 8px; color: var(--text-color); font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 12px var(--glow-color-primary); }
+        textarea.form-control { resize: vertical; min-height: 150px; }
+        /* === FOOTER UPDATE: New Styles for Contact Details === */
+        .footer { text-align: center; padding: 4rem 0 2rem; background-color: #050505; }
+        .footer__contact-details { margin-bottom: 2rem; color: var(--text-color-dark); }
+        .footer__contact-details p { margin-bottom: 0.5rem; }
+        .footer__contact-details a { color: var(--text-color-dark); text-decoration: none; transition: color 0.3s; }
+        .footer__contact-details a:hover { color: var(--primary-color); }
+        .footer__socials { margin-bottom: 1.5rem; }
+        .footer__socials a { color: var(--secondary-color); font-size: 2rem; margin: 0 1.2rem; text-decoration: none; height: 40px; width: 40px; padding: .5rem; display: inline-block; transition: color 0.3s, text-shadow 0.3s, transform 0.3s; }
+        .footer__socials a:hover { color: var(--primary-color); text-shadow: 0 0 15px var(--glow-color-primary); transform: scale(1.2); }
+        @media (max-width: 768px) {
+            .nav__list { position: fixed; top: 0; right: -100%; width: 70%; height: 100vh; background-color: var(--surface-color); flex-direction: column; align-items: center; justify-content: center; gap: 3rem; transition: right 0.4s ease-in-out; }
+            .nav__list.nav-open { right: 0; }
+            .nav__hamburger { display: block; z-index: 1001; }
+            .nav__hamburger div { width: 25px; height: 3px; background-color: var(--text-color); margin: 5px; transition: all 0.3s; }
+            .nav.nav-open .nav__hamburger .bar1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .nav.nav-open .nav__hamburger .bar2 { opacity: 0; }
+            .nav.nav-open .nav__hamburger .bar3 { transform: rotate(45deg) translate(-5px, -6px); }
+        }
+    </style>
+</head>
+<body>
+    <div id="animated-bg"></div>
+    <header class="header">
+        <div class="container">
+            <nav class="nav" id="main-nav">
+                <a href="#hero" class="nav__logo">Daniyal<span>.</span>dev</a>
+                <ul class="nav__list" id="nav-list">
+                    <li><a href="#about" class="nav__link">About</a></li>
+                    <li><a href="#skills" class="nav__link">Skills</a></li>
+                    <li><a href="#projects" class="nav__link">Projects</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+                <div class="nav__hamburger" id="nav-hamburger">
+                    <div class="bar1"></div><div class="bar2"></div><div class="bar3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- ==========================HERO===================== -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero__content reveal">
+                    <div class="hero__avatar"><div class="hero__avatar-placeholder"><img src="images/da.png" alt=""></div></div>
+                    <h1 class="hero__title">Daniyal Ahmed</h1>
+                    <p class="hero__tagline">Full-Stack Developer Crafting <span class="highlight">High-Performance</span> Digital Experiences</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="about">
+            <div class="container reveal">
+                <h2 style="text-align: center;">About Me</h2>
+                <p>I'm a passionate full-stack developer with a knack for building robust, scalable, and user-friendly web applications. From architecting complex back-end systems to designing pixel-perfect front-end interfaces, I love bringing ideas to life through clean, efficient code.</p>
+                <p>My goal is to not just build software, but to build solutions that solve real-world problems and provide tangible value to businesses and their users.</p>
+            </div>
+        </section>
+        <!-- ==================SKILS====================== -->
+        <section class="section" id="skills">
+            <div class="container">
+                <h2 class="reveal">My Tech Stack</h2>
+                <div class="skills-grid reveal">
+                    <div class="skill-card spotlight-card"><div class="skill-card__icon">💻</div><h3>Front-End</h3><p>JavaScript, React, HTML5, CSS3/Sass</p></div>
+                    <div class="skill-card spotlight-card"><div class="skill-card__icon">⚙️</div><h3>Back-End</h3><p>Node.js, Express, Python, Django</p></div>
+                    <div class="skill-card spotlight-card"><div class="skill-card__icon">🗃️</div><h3>Databases</h3><p>MongoDB, PostgreSQL, MySQL</p></div>
+                    <div class="skill-card spotlight-card"><div class="skill-card__icon">☁️</div><h3>DevOps & Tools</h3><p>Docker, AWS, Git, CI/CD, Nginx</p></div>
+                </div>
+            </div>
+        </section>
+        <!-- ==========================PROJECTS===================== -->
+        <section class="section" id="projects">
+            <div class="container">
+                <h2 class="reveal">Featured Projects</h2>
+                <div class="projects-grid reveal">
+                    <div class="project-card"><div class="project-card__thumbnail"><img src="images/project-1.png" style="width: 100%; height: 100%;"><rect x="5" y="20" width="60" height="35" rx="1" stroke-width="1.5"/><rect x="70" y="20" width="25" height="15" rx="1" stroke-width="1.5"/></div><div class="project-card__content"><h3 class="project-card__title">Imtiaz Motors Website</h3><p class="project-card__description">
+A modern and responsive car dealership website built for Imtiaz Motors, designed to showcase cars in a clean, user-friendly way. Developed using HTML5, CSS3, and JavaScript, the site delivers smooth navigation, interactive features, and a professional look to enhance customer trust and engagement.</p><div class="project-card__tags"><span class="project-card__tag">HTML5</span><span class="project-card__tag">CSS3</span><span class="project-card__tag">JAVAS SCRIPT</span></div><div class="project-card__links"><a href="https://dnaiyal.github.io/imtiaz-motors/" target="_blank">Live Demo</a><a href="https://github.com/dnaiyal/imtiaz-motors" target="_blank">Source Code</a></div></div></div>
+                    <div class="project-card"><div class="project-card__thumbnail"><img src="images/project-2.png"style="width: 100%; height: 100%;"><rect class="pulse" width="100" height="60" rx="3" fill="#1A1A1A" stroke-width="2"/><rect class="draw" x="5" y="5" width="90" height="10" rx="1" stroke-width="1.5" /><rect x="5" y="20" width="60" height="35" rx="1" stroke-width="1.5"/><rect x="70" y="20" width="25" height="15" rx="1" stroke-width="1.5"/></svg></div><div class="project-card__content"><h3 class="project-card__title">Patrick Media Agency Website</h3><p class="project-card__description">Patrick Media Agency Website
+A sleek and dynamic website built for Patrick Media Agency, crafted with HTML5, CSS3, and JavaScript. The site highlights the agency’s services with a modern design, smooth interactions, and responsive layouts — creating a professional online presence that connects effectively with clients and showcases the brand’s creativity.</p><div class="project-card__tags"><span class="project-card__tag">HTML5</span><span class="project-card__tag">CSS3</span><span class="project-card__tag">JAVA SCRIPT</span></div><div class="project-card__links"><a href="https://dnaiyal.github.io/Patrick-Media-Agency-2/" target="_blank">Live Demo</a><a href="https://github.com/dnaiyal/Patrick-Media-Agency-2" target="_blank">Source Code</a></div></div></div>
+                </div>
+            </div>
+        </section>
+        <!-- =====================TESTIMONIALS======================== -->
+        <section class="section" id="testimonials">
+            <div class="container reveal">
+                <h2 style="text-align: center;">What Clients Say</h2>
+                <div class="testimonial-card"><p class="testimonial-card__text">"Daniyal is a magician. He took our vague concept and turned it into a high-performance web app that exceeded all our expectations. His technical skill and commitment to quality are second to none."</p><p class="testimonial-card__author">- Jane Doe, CEO of TechCorp</p></div>
+            </div>
+        </section>
+        <!-- ====================CONTACT====================== -->
+        <section class="section" id="contact">
+            <div class="container reveal">
+                <h2 style="text-align: center;">Let's Build Something Great</h2>
+                <form class="contact-form" action="https://formspree.io/f/xldpeknv" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" class="form-control" required></textarea>
+                    </div>
+                    <div style="text-align: center;">
+                       <button type="submit" class="btn">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- ===================FOOTER===================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__contact-details">
+                <p>📍 Office no K#202 superhighway Toolplaza Karachi</p>
+                <p>📧 <a href="mailto:d14521621@gmail.com">d14521621@gmail.com</a></p>
+                <p>📞 <a href="tel:+923107033628">03107033628</a></p>
+            </div>
+            <div class="footer__socials">
+                <a href="https://www.facebook.com/share/1KpvYQRhD4/" aria-label="Facebook"><i class="ri-facebook-circle-fill"></i></a>
+                <a href="https://www.linkedin.com/in/daniyal-ahmed-957b01368/" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
+                <a href="https://x.com/daniyalahm22853?s=09" aria-label="Twitter"><i class="ri-twitter-x-fill"></i></a>
+                <a href="https://www.instagram.com/web_devloper12?igsh=YzlydjRlbnZ3cmNs" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                <a href="https://github.com/dnaiyal" aria-label="Github"><i class="ri-github-fill"></i></a>
+            </div>
+            <p>&copy; 2025 Daniyal Ahmed. All Rights Reserved.</p>
+        </div>
+    </footer>
+<!-- =======================JAVA-SCRIPT================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Reveal on Scroll with Staggering
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        const children = entry.target.querySelectorAll('.spotlight-card, .project-card');
+                        children.forEach((child, index) => {
+                            child.style.transitionDelay = `${index * 150}ms`;
+                        });
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // 2. Interactive Spotlight Effect for Cards
+            const spotlightCards = document.querySelectorAll('.spotlight-card, .project-card__thumbnail');
+            spotlightCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // 3. Mobile Navigation Toggle
+            const nav = document.getElementById('main-nav');
+            const navList = document.getElementById('nav-list');
+            const hamburger = document.getElementById('nav-hamburger');
+            hamburger.addEventListener('click', () => {
+                navList.classList.toggle('nav-open');
+                nav.classList.toggle('nav-open');
+            });
+            navList.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    navList.classList.remove('nav-open');
+                    nav.classList.remove('nav-open');
+                }
+            });
+
+             // 4. Active Nav Link on Scroll Highlighting (NEW CODE)
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav__list .nav__link');
+            
+            const observerOptions = {
+                // Trigger when the section top is 100px from the viewport top
+                rootMargin: '-100px 0px -60% 0px',
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.id;
+                        
+                        // Remove active class from all links
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        
+                        // Add active class to the corresponding link
+                        const activeLink = document.querySelector(`.nav__list a[href="#${sectionId}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections that have a corresponding navigation link
+            sections.forEach(section => {
+                if (document.querySelector(`.nav__list a[href="#${section.id}"]`)) {
+                    sectionObserver.observe(section);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
